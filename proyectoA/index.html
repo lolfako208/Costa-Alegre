@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es"><!--lenguaje en español-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Costa Alegre</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Montserrat:wght@400;600;700&family=Oswald&family=Pacifico&display=swap" rel="stylesheet"><!--Agrega una fuente para letras-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"><!--Agrega libreria de fuentes e iconos-->
+    
+    <style>
+        /* ========================================= */
+        /* ESTILOS GENERALES                         */
+        /* ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth; /* Movimiento suave al hacer clic en los enlaces */
+        }
+
+        body.mainbody {
+            background-color: #f4f4f5;
+            color: #344966;
+        }
+
+        /* ========================================= */
+        /* BARRA DE NAVEGACIÓN SUPERIOR              */
+        /* ========================================= */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            transition: all 0.4s ease;
+            z-index: 1000;
+            background: transparent;
+        }
+
+        nav.mostrarLogo {
+            background-color: #344966;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            padding: 15px 50px;
+        }
+
+        nav #logo {
+            color: #BAFFDF;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.4s ease;
+        }
+
+        nav.mostrarLogo #logo {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 600;
+            background-color: rgba(0,0,0,0.3);
+            padding: 10px 25px;
+            border-radius: 25px;
+            transition: 0.3s;
+            border: 2px solid transparent;
+        }
+
+        nav.mostrarLogo ul li a {
+            background-color: #BAFFDF;
+            color: #344966;
+        }
+
+        nav ul li a:hover {
+            background-color: #ffffff;
+            color: #344966;
+            border-color: #BAFFDF;
+        }
+
+        /* ========================================= */
+        /* ENCABEZADO PRINCIPAL (IMAGEN Y TÍTULO)    */
+        /* ========================================= */
+        .encabezado {
+            height: 100vh;
+            background: linear-gradient(to bottom, rgba(52, 73, 102, 0.8), rgba(52, 73, 102, 0.9)), url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .divprincipalenca {
+            z-index: 2;
+        }
+
+        .tituloo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 4.5rem;
+            color: #ffffff;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+        }
+
+        /* ========================================= */
+        /* MENÚ SECUNDARIO (SUBMENÚ)                 */
+        /* ========================================= */
+        navbar {
+            display: flex;
+            justify-content: center;
+            background-color: #BAFFDF;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .seccionesnavbar {
+            padding: 20px 40px;
+        }
+
+        .seccionesnavbar h3 a {
+            text-decoration: none;
+            color: #344966;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .seccionesnavbar h3 a:hover {
+            color: #27374D;
+            border-bottom: 3px solid #344966;
+            padding-bottom: 5px;
+        }
+
+        /* ========================================= */
+        /* SECCIONES PRINCIPALES (TARJETAS)          */
+        /* ========================================= */
+        main {
+            padding: 60px 5%;
+        }
+
+        .contprincipal {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .principal {
+            background-color: #ffffff;
+            min-height: 250px;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-top: 6px solid #344966;
+            position: relative;
+        }
+
+        /* Letrero oscuro arriba de cada tarjeta blanca */
+        .principal::before {
+            content: attr(id);
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            background-color: #344966;
+            color: #BAFFDF;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* ========================================= */
+        /* CONTENIDO INTERNO DE LAS TARJETAS         */
+        /* ========================================= */
+        .contenido-seccion h4 {
+            color: #344966;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #BAFFDF;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .contenido-seccion p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* Lista de Instalaciones */
+        .lista-items {
+            list-style: none;
+            padding-left: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .lista-items li {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            color: #344966;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #e0e0e0;
+        }
+
+        /* Cuadrículas de Convocatorias */
+        .tarjetas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .tarjeta-info {
+            background-color: #f4f4f5;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #344966;
+            transition: 0.3s;
+        }
+
+        .tarjeta-info:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .tarjeta-info h5 {
+            color: #344966;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* Estructura de Noticias */
+        .noticia-item {
+            margin-bottom: 20px;
+        }
+
+        .noticia-item h5 {
+            color: #344966;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .noticia-item small {
+            color: #949396;
+            font-weight: bold;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .separador-noticias {
+            border: 0;
+            border-top: 1px solid #e0e0e0;
+            margin: 20px 0;
+        }
+
+        /* ========================================= */
+        /* FOOTER / SECCIÓN INFERIOR                 */
+        /* ========================================= */
+        aside {
+            background-color: #344966;
+            color: #ffffff;
+            padding: 80px 10%;
+            text-align: center;
+        }
+
+        .seccion1 h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #BAFFDF;
+            margin-bottom: 30px;
+        }
+
+        .seccion1 p {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 20px auto;
+            color: #e0e0e0;
+        }
+
+        /* ========================================= */
+        /* RESPONSIVO (Para celulares)               */
+        /* ========================================= */
+        @media (max-width: 768px) {
+            .tituloo { font-size: 2.5rem; }
+            navbar { flex-direction: column; text-align: center; }
+            .seccionesnavbar { padding: 15px; }
+            nav { padding: 15px 20px; }
+        }
+    </style>
+</head>
+<body class="mainbody">
+    
+    <nav>
+        <h2 id="logo">Costa Alegre</h2>
+        <ul>
+            <li><a href="login.php">Iniciar Sesión</a></li>
+        </ul>
+    </nav>
+
+    <header class="encabezado">
+        <div class="divprincipalenca">
+            <div class="img1"></div>
+            <div class="img2"></div>
+            <div class="img3"></div>
+            <h1 id="titulo" class="tituloo">BIENVENID@ A COSTA ALEGRE</h1>
+        </div>
+    </header>
+
+    <navbar>
+        <div class="seccionesnavbar">
+            <h3><a href="#instalaciones">INSTALACIONES</a></h3>
+        </div>
+        <div class="seccionesnavbar">
+            <h3><a href="#convocatorias">CONVOCATORIAS</a></h3>
+        </div>
+        <div class="seccionesnavbar">
+            <h3><a href="#noticias">NOTICIAS</a></h3>
+        </div>
+    </navbar>
+
+    <main>
+        <div class="contprincipal">
+            
+            <section id="instalaciones" class="principal">
+                <div class="contenido-seccion">
+                    <h4>Nuestros Espacios</h4>
+                    <p>El campus Costa Alegre cuenta con instalaciones de primer nivel, diseñadas para brindar un entorno seguro, cómodo y estimulante para el máximo desarrollo académico y personal de nuestros alumnos.</p>
+                    
+                    <ul class="lista-items">
+                        <li>🏫 Aulas climatizadas y equipadas.</li>
+                        <li>💻 Laboratorio de Informática.</li>
+                        <li>🔬 Laboratorio de Ciencias.</li>
+                        <li>📚 Biblioteca central con área WiFi.</li>
+                        <li>⚽ Canchas deportivas.</li>
+                        <li>🍔 Cafetería escolar.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="convocatorias" class="principal">
+                <div class="contenido-seccion">
+                    <h4>Próximos Eventos y Registros</h4>
+                    <p>Mantente informado sobre los procesos administrativos, becas y fechas importantes del calendario escolar.</p>
+                    
+                    <div class="tarjetas-grid">
+                        <div class="tarjeta-info">
+                            <h5>📝 Admisiones Nuevo Ciclo</h5>
+                            <p>El proceso de inscripción para el nuevo ciclo escolar ya está abierto. Entrega de documentos: 15 de julio.</p>
+                        </div>
+                        <div class="tarjeta-info">
+                            <h5>🏅 Becas de Excelencia</h5>
+                            <p>Renovación y nueva solicitud de apoyos económicos para alumnos con promedio superior a 9.0.</p>
+                        </div>
+                        <div class="tarjeta-info">
+                            <h5>🎭 Clubes Sabatinos</h5>
+                            <p>Ingresa a tu portal para seleccionar tu taller sabatino. ¡Cupo limitado!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="noticias" class="principal">
+                <div class="contenido-seccion">
+                    <h4>Lo más reciente en Costa Alegre</h4>
+                    
+                    <div class="noticia-item">
+                        <h5>🏆 Primer Lugar en Torneo de Robótica</h5>
+                        <p>Nuestros alumnos del club se llevaron el primer puesto en la competencia estatal de programación. ¡Felicidades!</p>
+                        <small>📅 Publicado: 20 de mayo, 2026</small>
+                    </div>
+                    
+                    <hr class="separador-noticias">
+                    
+                    <div class="noticia-item">
+                        <h5>🎨 Exposición de Arte "Colores del Mar"</h5>
+                        <p>Te invitamos a disfrutar de las obras creadas por el taller de artes plásticas en la explanada principal.</p>
+                        <small>📅 Publicado: 15 de mayo, 2026</small>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <aside>
+        <section class="seccion1">
+            <h2>Sobre nosotros...</h2>
+            <p>En el Instituto Costa Alegre nos dedicamos a formar líderes con valores, ofreciendo una educación de excelencia que combina el desarrollo académico con el crecimiento humano, siempre en un entorno cálido y profesional.</p>
+            <p>Con más de 20 años de experiencia, somos reconocidos por nuestro compromiso con la comunidad estudiantil y por impulsar programas de innovación tecnológica y artística.</p>
+        </section>
+    </aside>
+
+    <script>
+        window.addEventListener("scroll", function(){
+            const nav = document.querySelector("nav");
+            
+            // Si el usuario baja más de 100px, la barra aparece
+            if(window.scrollY > 100){
+                nav.classList.add("mostrarLogo");
+            } else {
+                // Si sube, la barra vuelve a ser invisible
+                nav.classList.remove("mostrarLogo");
+            }
+        });
+    </script>
+</body>
+</html>
